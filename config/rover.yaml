@@ -2,7 +2,7 @@
 
 # GNSS/INS Parameters
 
-device: tcp://192.168.3.1:28784
+device: tcp://192.168.50.21:6666
 
 serial:
   baudrate: 921600
@@ -17,9 +17,9 @@ stream_device:
     port: 0
     unicast_ip: ""
 
-configure_rx: true
+configure_rx: false
 
-custom_commands_file: ""
+custom_commands_file: "AsteRx_SBi3_Pro+_config.txt"
 
 login:
   user: ""
@@ -30,15 +30,15 @@ osnma:
   ntp_server: ""
   keep_open: true
 
-frame_id: gnss
+frame_id: GNSS
 
-imu_frame_id: imu
+imu_frame_id: GNSS
 
 poi_frame_id: base_link
 
-vsm_frame_id: vsm
+vsm_frame_id: GNSS_ant2
 
-aux1_frame_id: aux1
+aux1_frame_id: GNSS_ant2
 
 vehicle_frame_id: base_link
 
@@ -52,7 +52,7 @@ lock_utm_zone: true
 
 use_ros_axis_orientation: true
 
-receiver_type: gnss
+receiver_type: ins
 
 multi_antenna: true
 
@@ -78,7 +78,7 @@ polling_period:
 
 # time
 use_gnss_time: false
-ntp_server: true
+ntp_server: false
 ptp_server_clock: false
 latency_compensation: true
 
@@ -96,25 +96,25 @@ rtk_settings:
     fingerprint: ""
     rtk_standard: "auto"
     send_gga: "auto"
-    keep_open: true
+    keep_open: false
   ip_server_1:
     id: ""
     port: 0
     rtk_standard: "auto"
     send_gga: "auto"
-    keep_open: true
+    keep_open: false
   serial_1:
     port: ""
     baud_rate: 115200
     rtk_standard: "auto"
     send_gga: "auto"
-    keep_open: true
+    keep_open: false
 
 publish:
   # For both GNSS and INS Rxs  
   auto_publish: false
   publish_only_valid: false
-  navsatfix: false
+  navsatfix: true
   gpsfix: true
   gpgga: false
   gprmc: false
@@ -132,7 +132,7 @@ publish:
   attcoveuler: true
   pose: false
   twist: false
-  diagnostics: false
+  diagnostics: true
   aimplusstatus: true
   galauthstatus: false
   # For GNSS Rx only
@@ -140,13 +140,13 @@ publish:
   gpgsv: false
   # For INS Rx only
   insnavcart: false
-  insnavgeod: false
+  insnavgeod: true
   extsensormeas: false
-  imusetup: false
+  imusetup: true
   velsensorsetup: false
   exteventinsnavcart: false
   exteventinsnavgeod: false
-  imu: false
+  imu: true
   localization: false
   tf: false
   localization_ecef: false
@@ -165,9 +165,9 @@ ins_spatial_config:
     delta_y: 0.0
     delta_z: 0.0
   ant_lever_arm:
-    x: 0.0
-    y: 0.0
-    z: 0.0
+    x: 0.454
+    y: 0.354
+    z: 0.205
   vsm_lever_arm:
     vsm_x: 0.0
     vsm_y: 0.0
@@ -179,7 +179,7 @@ ins_std_dev_mask:
   att_std_dev: 5.0
   pos_std_dev: 10.0
 
-ins_use_poi: false
+ins_use_poi: true
 
 ins_vsm:
   ros:
